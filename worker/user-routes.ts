@@ -1,6 +1,14 @@
 import { Hono } from "hono";
 import type { Env } from './core-utils';
-import { UserEntity, ChatBoardEntity, GlobalSettingsEntity, RecyclingCardEntity, ScanHistoryEntity } from "./entities";
+import { 
+  UserEntity, 
+  ChatBoardEntity, 
+  GlobalSettingsEntity, 
+  RecyclingCardEntity, 
+  ScanHistoryEntity,
+  ForumPostEntity,
+  ForumCommentEntity
+} from "./entities";
 import { ok, bad, notFound, isStr } from './core-utils';
 export function userRoutes(app: Hono<{ Bindings: Env }>) {
   app.get('/api/test', (c) => c.json({ success: true, data: { name: 'CF Workers Demo' }}));
@@ -94,5 +102,56 @@ export function userRoutes(app: Hono<{ Bindings: Env }>) {
     const id = crypto.randomUUID();
     const scan = await ScanHistoryEntity.create(c.env, { ...body, id, timestamp: Date.now() });
     return ok(c, scan);
+  });
+  // FORUM POSTS
+  app.get('/api/forum/posts', async (c) => {
+    await ForumPostEntity.ensureSeed(c.env);
+    const cq = c.req.query('cursor');
+    const lq = c.req.query('limit');
+    const page = await ForumPostEntity.list(c.env, cq ?? null, lq ? Math.max(1, (Number(lq) | 0)) : undefined);
+    // Sort by newest first (in memory for demo, real app would use index)
+    page.items.sort((a, b) => b.createdAt - a.createdAt);
+    return ok(c, page.items);
+  });
+  app.post('/api/forum/posts', async (c) => {
+    const body = await c.req.json();
+    const id = crypto.randomUUID();
+    const post = await ForumPostEntity.create(c.env, { 
+      ...body, 
+      id, 
+      createdAt: Date.now(),
+      upvotes: 0,
+      views: 0,
+      replyCount: 0
+    });
+    return ok(c, post);
+  });
+  // FORUM COMMENTS
+  app.get('/api/forum/posts/:id/comments', async (c) => {
+    const postId = c.req.param('id');
+    // Inefficient list-all-and-filter for demo purposes
+    // Real app would use a secondary index or store comments in the post DO
+    const { items } = await ForumCommentEntity.list(c.env, null, 100);
+    const comments = items.filter(comment => comment.postId === postId);
+    comments.sort((a, b) => a.createdAt - b.createdAt);
+    return ok(c, comments);
+  });
+  app.post('/api/forum/posts/:id/comments', async (c) => {
+    const postId = c.req.param('id');
+    const body = await c.req.json();
+    const id = crypto.randomUUID();
+    // Create comment
+    const comment = await ForumCommentEntity.create(c.env, {
+      ...body,
+      id,
+      postId,
+      createdAt: Date.now()
+    });
+    // Update reply count on post
+    const post = new ForumPostEntity(c.env, postId);
+    if (await post.exists()) {
+      await post.mutate(s => ({ ...s, replyCount: (s.replyCount || 0) + 1 }));
+    }
+    return ok(c, comment);
   });
 }

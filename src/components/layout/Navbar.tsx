@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, Search, User, Leaf, Menu as MenuIcon, X, ScanLine } from 'lucide-react';
+import { Menu, Search, User, Leaf, Menu as MenuIcon, X, ScanLine, LayoutDashboard, MessageSquare } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
   NavigationMenu,
@@ -82,10 +82,10 @@ export function Navbar() {
                     </li>
                     <li>
                       <NavigationMenuLink asChild>
-                        <Link to="/creations" className="block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground">
-                          <div className="text-sm font-medium leading-none">Tutorials</div>
+                        <Link to="/forum" className="block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground">
+                          <div className="text-sm font-medium leading-none">Community Forum</div>
                           <p className="line-clamp-2 text-sm leading-snug text-muted-foreground">
-                            Step-by-step guides for upcycling.
+                            Discuss tips, tricks, and events.
                           </p>
                         </Link>
                       </NavigationMenuLink>
@@ -111,9 +111,9 @@ export function Navbar() {
                 </Link>
               </NavigationMenuItem>
               <NavigationMenuItem>
-                <Link to="/admin">
+                <Link to="/forum">
                   <NavigationMenuLink className={cn(navigationMenuTriggerStyle(), "bg-transparent")}>
-                    Admin CMS
+                    Community
                   </NavigationMenuLink>
                 </Link>
               </NavigationMenuItem>
@@ -134,9 +134,14 @@ export function Navbar() {
           <ThemeToggle className="relative top-0 right-0" />
           {user ? (
             <div className="flex items-center gap-2">
-              <span className="text-sm font-medium hidden sm:inline-block">{user.name}</span>
+              <Link to="/dashboard">
+                <Button variant="ghost" size="sm" className="hidden sm:flex gap-2 rounded-full">
+                  <User className="h-4 w-4" />
+                  {user.name}
+                </Button>
+              </Link>
               <Button variant="ghost" size="icon" onClick={handleLogout} title="Logout">
-                <User className="h-5 w-5" />
+                <X className="h-4 w-4" />
               </Button>
             </div>
           ) : (
@@ -185,6 +190,20 @@ export function Navbar() {
                       Smart Scanner
                     </Link>
                   </SheetClose>
+                  <SheetClose asChild>
+                    <Link to="/forum" className="text-lg font-medium hover:text-primary transition-colors flex items-center gap-2">
+                      <MessageSquare className="w-4 h-4" />
+                      Community Forum
+                    </Link>
+                  </SheetClose>
+                  {user && (
+                    <SheetClose asChild>
+                      <Link to="/dashboard" className="text-lg font-medium hover:text-primary transition-colors flex items-center gap-2">
+                        <LayoutDashboard className="w-4 h-4" />
+                        My Dashboard
+                      </Link>
+                    </SheetClose>
+                  )}
                   <SheetClose asChild>
                     <Link to="/admin" className="text-lg font-medium hover:text-primary transition-colors">
                       Admin CMS
