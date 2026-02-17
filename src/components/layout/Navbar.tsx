@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, Search, User, Leaf, Menu as MenuIcon, X } from 'lucide-react';
+import { Menu, Search, User, Leaf, Menu as MenuIcon, X, ScanLine } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
   NavigationMenu,
@@ -56,9 +56,9 @@ export function Navbar() {
                   <ul className="grid gap-3 p-6 md:w-[400px] lg:w-[500px] lg:grid-cols-[.75fr_1fr]">
                     <li className="row-span-3">
                       <NavigationMenuLink asChild>
-                        <a
+                        <Link
                           className="flex h-full w-full select-none flex-col justify-end rounded-md bg-gradient-to-b from-primary/50 to-primary p-6 no-underline outline-none focus:shadow-md"
-                          href="#"
+                          to="/creations"
                         >
                           <Leaf className="h-6 w-6 text-white" />
                           <div className="mb-2 mt-4 text-lg font-medium text-white">
@@ -67,41 +67,48 @@ export function Navbar() {
                           <p className="text-sm leading-tight text-white/90">
                             Discover amazing DIY projects made from everyday waste.
                           </p>
-                        </a>
+                        </Link>
                       </NavigationMenuLink>
                     </li>
                     <li>
                       <NavigationMenuLink asChild>
-                        <a href="#" className="block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground">
+                        <Link to="/creations" className="block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground">
                           <div className="text-sm font-medium leading-none">Latest Projects</div>
                           <p className="line-clamp-2 text-sm leading-snug text-muted-foreground">
                             Fresh ideas from the community.
                           </p>
-                        </a>
+                        </Link>
                       </NavigationMenuLink>
                     </li>
                     <li>
                       <NavigationMenuLink asChild>
-                        <a href="#" className="block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground">
+                        <Link to="/creations" className="block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground">
                           <div className="text-sm font-medium leading-none">Tutorials</div>
                           <p className="line-clamp-2 text-sm leading-snug text-muted-foreground">
                             Step-by-step guides for upcycling.
                           </p>
-                        </a>
+                        </Link>
                       </NavigationMenuLink>
                     </li>
                     <li>
                       <NavigationMenuLink asChild>
-                        <a href="#" className="block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground">
-                          <div className="text-sm font-medium leading-none">Materials Guide</div>
+                        <Link to="/scanner" className="block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground">
+                          <div className="text-sm font-medium leading-none">Smart Scanner</div>
                           <p className="line-clamp-2 text-sm leading-snug text-muted-foreground">
-                            Learn what can be recycled.
+                            Identify waste with AI.
                           </p>
-                        </a>
+                        </Link>
                       </NavigationMenuLink>
                     </li>
                   </ul>
                 </NavigationMenuContent>
+              </NavigationMenuItem>
+              <NavigationMenuItem>
+                <Link to="/scanner">
+                  <NavigationMenuLink className={cn(navigationMenuTriggerStyle(), "bg-transparent")}>
+                    Smart Scanner
+                  </NavigationMenuLink>
+                </Link>
               </NavigationMenuItem>
               <NavigationMenuItem>
                 <Link to="/admin">
@@ -168,13 +175,14 @@ export function Navbar() {
                     </Link>
                   </SheetClose>
                   <SheetClose asChild>
-                    <Link to="#" className="text-lg font-medium hover:text-primary transition-colors">
+                    <Link to="/creations" className="text-lg font-medium hover:text-primary transition-colors">
                       Recycled Creations
                     </Link>
                   </SheetClose>
                   <SheetClose asChild>
-                    <Link to="#" className="text-lg font-medium hover:text-primary transition-colors">
-                      Tutorials
+                    <Link to="/scanner" className="text-lg font-medium hover:text-primary transition-colors flex items-center gap-2">
+                      <ScanLine className="w-4 h-4" />
+                      Smart Scanner
                     </Link>
                   </SheetClose>
                   <SheetClose asChild>

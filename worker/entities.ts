@@ -61,6 +61,7 @@ export interface RecyclingCard {
   category: string;
   materials: string[];
   likes: number;
+  timeMinutes: number;
 }
 export class RecyclingCardEntity extends IndexedEntity<RecyclingCard> {
   static readonly entityName = "recycling-card";
@@ -73,39 +74,122 @@ export class RecyclingCardEntity extends IndexedEntity<RecyclingCard> {
     difficulty: "Easy",
     category: "General",
     materials: [],
-    likes: 0
+    likes: 0,
+    timeMinutes: 0
   };
   // Seed data for demo purposes
   static seedData: RecyclingCard[] = [
     {
       id: "rc-1",
       title: "Plastic Bottle Planter",
-      description: "Turn old soda bottles into cute self-watering planters for your herbs.",
+      description: "Turn old soda bottles into cute self-watering planters for your herbs. Perfect for small apartments.",
       imageUrl: "https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?q=80&w=1000&auto=format&fit=crop",
       difficulty: "Easy",
       category: "Gardening",
       materials: ["Plastic Bottle", "String", "Soil"],
-      likes: 124
+      likes: 124,
+      timeMinutes: 30
     },
     {
       id: "rc-2",
       title: "Cardboard Cat House",
-      description: "Build a multi-story fortress for your feline friend using delivery boxes.",
+      description: "Build a multi-story fortress for your feline friend using delivery boxes. Customizable and fun!",
       imageUrl: "https://images.unsplash.com/photo-1518791841217-8f162f1e1131?q=80&w=1000&auto=format&fit=crop",
       difficulty: "Medium",
       category: "Pets",
       materials: ["Cardboard", "Glue", "Paint"],
-      likes: 89
+      likes: 89,
+      timeMinutes: 120
     },
     {
       id: "rc-3",
       title: "Glass Jar Lanterns",
-      description: "Create magical lighting for your patio using recycled glass jars.",
+      description: "Create magical lighting for your patio using recycled glass jars and wire handles.",
       imageUrl: "https://images.unsplash.com/photo-1542665174-31db64d7e0e4?q=80&w=1000&auto=format&fit=crop",
       difficulty: "Easy",
       category: "Decor",
       materials: ["Glass Jar", "Wire", "Candle"],
-      likes: 256
+      likes: 256,
+      timeMinutes: 45
+    },
+    {
+      id: "rc-4",
+      title: "Denim Tote Bag",
+      description: "Upcycle your old jeans into a sturdy and stylish tote bag for grocery shopping.",
+      imageUrl: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?q=80&w=1000&auto=format&fit=crop",
+      difficulty: "Medium",
+      category: "Fashion",
+      materials: ["Old Jeans", "Thread", "Scissors"],
+      likes: 312,
+      timeMinutes: 90
+    },
+    {
+      id: "rc-5",
+      title: "Tin Can Pencil Holder",
+      description: "Organize your desk with these colorful, painted tin can holders.",
+      imageUrl: "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?q=80&w=1000&auto=format&fit=crop",
+      difficulty: "Easy",
+      category: "Organization",
+      materials: ["Tin Can", "Paint", "Washi Tape"],
+      likes: 150,
+      timeMinutes: 20
+    },
+    {
+      id: "rc-6",
+      title: "Pallet Wood Coffee Table",
+      description: "A rustic coffee table made from reclaimed shipping pallets. Requires basic woodworking skills.",
+      imageUrl: "https://images.unsplash.com/photo-1533090481720-856c6e3c1fdc?q=80&w=1000&auto=format&fit=crop",
+      difficulty: "Hard",
+      category: "Furniture",
+      materials: ["Pallet Wood", "Nails", "Varnish"],
+      likes: 540,
+      timeMinutes: 240
+    },
+    {
+      id: "rc-7",
+      title: "Egg Carton Seed Starters",
+      description: "Biodegradable seed starters made from paper egg cartons. Plant directly into the ground!",
+      imageUrl: "https://images.unsplash.com/photo-1592419044706-39796d40f98c?q=80&w=1000&auto=format&fit=crop",
+      difficulty: "Easy",
+      category: "Gardening",
+      materials: ["Egg Carton", "Soil", "Seeds"],
+      likes: 98,
+      timeMinutes: 15
+    },
+    {
+      id: "rc-8",
+      title: "Wine Cork Bath Mat",
+      description: "A soft, eco-friendly bath mat made from collected wine corks.",
+      imageUrl: "https://images.unsplash.com/photo-1516541196182-6bdb0516ed27?q=80&w=1000&auto=format&fit=crop",
+      difficulty: "Medium",
+      category: "Decor",
+      materials: ["Wine Corks", "Hot Glue", "Shelf Liner"],
+      likes: 210,
+      timeMinutes: 60
     }
   ];
+}
+// SCAN HISTORY ENTITY: Stores user scan results
+export interface ScanResult {
+  id: string;
+  userId: string;
+  imageUrl?: string;
+  detectedItem: string;
+  category: 'Recyclable' | 'Compostable' | 'Trash' | 'Hazardous';
+  confidence: number;
+  timestamp: number;
+  disposalMethod: string;
+}
+export class ScanHistoryEntity extends IndexedEntity<ScanResult> {
+  static readonly entityName = "scan-history";
+  static readonly indexName = "scan-histories";
+  static readonly initialState: ScanResult = {
+    id: "",
+    userId: "",
+    detectedItem: "",
+    category: "Trash",
+    confidence: 0,
+    timestamp: 0,
+    disposalMethod: ""
+  };
 }

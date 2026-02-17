@@ -1,6 +1,6 @@
 import { Hono } from "hono";
 import type { Env } from './core-utils';
-import { UserEntity, ChatBoardEntity, GlobalSettingsEntity, RecyclingCardEntity } from "./entities";
+import { UserEntity, ChatBoardEntity, GlobalSettingsEntity, RecyclingCardEntity, ScanHistoryEntity } from "./entities";
 import { ok, bad, notFound, isStr } from './core-utils';
 export function userRoutes(app: Hono<{ Bindings: Env }>) {
   app.get('/api/test', (c) => c.json({ success: true, data: { name: 'CF Workers Demo' }}));
@@ -80,5 +80,19 @@ export function userRoutes(app: Hono<{ Bindings: Env }>) {
     const lq = c.req.query('limit');
     const page = await RecyclingCardEntity.list(c.env, cq ?? null, lq ? Math.max(1, (Number(lq) | 0)) : undefined);
     return ok(c, page);
+  });
+  // SCAN HISTORY
+  app.get('/api/scan-history', async (c) => {
+    const cq = c.req.query('cursor');
+    const lq = c.req.query('limit');
+    const page = await ScanHistoryEntity.list(c.env, cq ?? null, lq ? Math.max(1, (Number(lq) | 0)) : undefined);
+    return ok(c, page);
+  });
+  app.post('/api/scan-history', async (c) => {
+    const body = await c.req.json();
+    // In a real app, validate body with Zod here
+    const id = crypto.randomUUID();
+    const scan = await ScanHistoryEntity.create(c.env, { ...body, id, timestamp: Date.now() });
+    return ok(c, scan);
   });
 }

@@ -13,10 +13,22 @@ import '@/index.css'
 import { HomePage } from '@/pages/HomePage'
 import { AdminPage } from '@/pages/AdminPage'
 import { DemoPage } from '@/pages/DemoPage'
+import { CreationsPage } from '@/pages/CreationsPage'
+import { ScannerPage } from '@/pages/ScannerPage'
 const router = createBrowserRouter([
   {
     path: "/",
     element: <HomePage />,
+    errorElement: <RouteErrorBoundary />,
+  },
+  {
+    path: "/creations",
+    element: <CreationsPage />,
+    errorElement: <RouteErrorBoundary />,
+  },
+  {
+    path: "/scanner",
+    element: <ScannerPage />,
     errorElement: <RouteErrorBoundary />,
   },
   {
