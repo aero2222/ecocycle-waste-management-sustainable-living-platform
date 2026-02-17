@@ -80,7 +80,8 @@ function runSetupCommands() {
     const commands = [
     "bun add react-dropzone@^14.2.0",
     "bun add react-webcam@^7.2.0",
-    "bun add react-webcam"
+    "bun add react-webcam",
+    "bun add date-fns"
 ];
     
     if (commands.length === 0) {
