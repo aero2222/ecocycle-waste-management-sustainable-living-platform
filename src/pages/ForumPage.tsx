@@ -38,11 +38,10 @@ export function ForumPage() {
       }
     };
     loadThreads();
-    // We include activeThreadId in dependency array to satisfy linter, 
+    // We include activeThreadId in dependency array to satisfy linter,
     // but we guard the setter to prevent loops.
-    // Actually, if we include activeThreadId, and we set it inside, it might loop if we are not careful.
     // The logic `if (!activeThreadId)` prevents the loop because once it is set, the condition fails.
-  }, [selectedCategory, isMobile, activeThreadId]); 
+  }, [selectedCategory, isMobile, activeThreadId]);
   const activeThread = threads.find(t => t.id === activeThreadId);
   return (
     <AppLayout container className="h-[calc(100vh-4rem)] overflow-hidden" contentClassName="h-full py-4 md:py-6">
@@ -97,8 +96,8 @@ export function ForumPage() {
                 </Badge>
               ))}
             </div>
-            <ForumThreadList 
-              threads={threads} 
+            <ForumThreadList
+              threads={threads}
               activeThreadId={activeThreadId || undefined}
               onSelectThread={setActiveThreadId}
               isLoading={isLoading}
@@ -110,8 +109,8 @@ export function ForumPage() {
             isMobile && !activeThreadId ? "hidden" : "block"
           )}>
             {activeThread ? (
-              <ThreadDetail 
-                thread={activeThread} 
+              <ThreadDetail
+                thread={activeThread}
                 onClose={() => setActiveThreadId(null)}
               />
             ) : (
