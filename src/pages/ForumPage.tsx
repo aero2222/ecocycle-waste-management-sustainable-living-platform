@@ -9,7 +9,6 @@ import { Search, MessageSquarePlus, Hash } from 'lucide-react';
 import { api } from '@/lib/api-client';
 import { ForumPost } from '../../worker/entities';
 import { useIsMobile } from '@/hooks/use-mobile';
-import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { cn } from '@/lib/utils';
 const CATEGORIES = ['All', 'General', 'Tips & Tricks', 'Upcycling Projects', 'Local Events', 'Marketplace'];
 export function ForumPage() {
@@ -26,6 +25,9 @@ export function ForumPage() {
         const res = await api<ForumPost[]>('/api/forum/posts');
         setThreads(res);
         // On desktop, select first thread by default if none selected
+        // We check !activeThreadId to prevent overriding user selection if they navigated back or something similar
+        // However, since this effect runs on category change, we might want to reset or keep selection.
+        // For now, we only auto-select if nothing is selected.
         if (!isMobile && res.length > 0 && !activeThreadId) {
           setActiveThreadId(res[0].id);
         }
@@ -36,7 +38,11 @@ export function ForumPage() {
       }
     };
     loadThreads();
-  }, [selectedCategory, isMobile]); // Reload when category changes
+    // We include activeThreadId in dependency array to satisfy linter, 
+    // but we guard the setter to prevent loops.
+    // Actually, if we include activeThreadId, and we set it inside, it might loop if we are not careful.
+    // The logic `if (!activeThreadId)` prevents the loop because once it is set, the condition fails.
+  }, [selectedCategory, isMobile, activeThreadId]); 
   const activeThread = threads.find(t => t.id === activeThreadId);
   return (
     <AppLayout container className="h-[calc(100vh-4rem)] overflow-hidden" contentClassName="h-full py-4 md:py-6">

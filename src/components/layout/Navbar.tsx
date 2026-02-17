@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, Search, User, Leaf, Menu as MenuIcon, X, ScanLine, LayoutDashboard, MessageSquare } from 'lucide-react';
+import { Menu, Search, User, Leaf, Menu as MenuIcon, X, ScanLine, LayoutDashboard, MessageSquare, Info } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
   NavigationMenu,
@@ -117,6 +117,13 @@ export function Navbar() {
                   </NavigationMenuLink>
                 </Link>
               </NavigationMenuItem>
+              <NavigationMenuItem>
+                <Link to="/about">
+                  <NavigationMenuLink className={cn(navigationMenuTriggerStyle(), "bg-transparent")}>
+                    About
+                  </NavigationMenuLink>
+                </Link>
+              </NavigationMenuItem>
             </NavigationMenuList>
           </NavigationMenu>
           {/* Search Bar */}
@@ -194,6 +201,12 @@ export function Navbar() {
                     <Link to="/forum" className="text-lg font-medium hover:text-primary transition-colors flex items-center gap-2">
                       <MessageSquare className="w-4 h-4" />
                       Community Forum
+                    </Link>
+                  </SheetClose>
+                  <SheetClose asChild>
+                    <Link to="/about" className="text-lg font-medium hover:text-primary transition-colors flex items-center gap-2">
+                      <Info className="w-4 h-4" />
+                      About Us
                     </Link>
                   </SheetClose>
                   {user && (

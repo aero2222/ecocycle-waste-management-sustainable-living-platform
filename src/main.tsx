@@ -17,6 +17,7 @@ import { CreationsPage } from '@/pages/CreationsPage'
 import { ScannerPage } from '@/pages/ScannerPage'
 import { DashboardPage } from '@/pages/DashboardPage'
 import { ForumPage } from '@/pages/ForumPage'
+import { AboutPage } from '@/pages/AboutPage'
 const router = createBrowserRouter([
   {
     path: "/",
@@ -41,6 +42,11 @@ const router = createBrowserRouter([
   {
     path: "/forum",
     element: <ForumPage />,
+    errorElement: <RouteErrorBoundary />,
+  },
+  {
+    path: "/about",
+    element: <AboutPage />,
     errorElement: <RouteErrorBoundary />,
   },
   {
