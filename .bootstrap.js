@@ -81,7 +81,8 @@ function runSetupCommands() {
     "bun add react-dropzone@^14.2.0",
     "bun add react-webcam@^7.2.0",
     "bun add react-webcam",
-    "bun add date-fns"
+    "bun add date-fns",
+    "bun add recharts"
 ];
     
     if (commands.length === 0) {
