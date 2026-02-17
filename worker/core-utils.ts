@@ -7,7 +7,7 @@ import type { Context } from "hono";
 import { DurableObject } from "cloudflare:workers";
 // Use global types from @cloudflare/workers-types
 export interface Env {
-  GlobalDurableObject: DurableObjectNamespace;
+  GlobalDurableObject: DurableObjectNamespace<GlobalDurableObject>;
 }
 type Doc<T> = { v: number; data: T };
 /**
@@ -95,7 +95,7 @@ export interface EntityStatics<S, T extends Entity<S>> {
 export abstract class Entity<State> {
   protected _state!: State;
   protected _version: number = 0;
-  protected readonly stub: DurableObjectStub;
+  protected readonly stub: DurableObjectStub<GlobalDurableObject>;
   protected readonly _id: string;
   protected readonly entityName: string;
   protected readonly env: Env;
