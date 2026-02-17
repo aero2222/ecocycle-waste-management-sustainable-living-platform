@@ -82,7 +82,8 @@ function runSetupCommands() {
     "bun add react-webcam@^7.2.0",
     "bun add react-webcam",
     "bun add date-fns",
-    "bun add recharts"
+    "bun add recharts",
+    "bun add @types/recharts"
 ];
     
     if (commands.length === 0) {
