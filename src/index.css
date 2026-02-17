@@ -1,0 +1,180 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+@layer base {
+  :root {
+    /* EcoCycle Base Theme - Soft & Earthy */
+    --background: 48 38% 91%; /* #F3EEDD */
+    --foreground: 134 24% 24%; /* #2E4B34 */
+    --card: 44 38% 94%; /* #F6F2E7 */
+    --card-foreground: 134 24% 24%;
+    --popover: 48 38% 91%;
+    --popover-foreground: 134 24% 24%;
+    --primary: 129 27% 33%; /* #3E6B45 */
+    --primary-foreground: 48 38% 91%;
+    --secondary: 44 33% 86%; /* #E9E1CC */
+    --secondary-foreground: 134 24% 24%;
+    --muted: 44 20% 88%;
+    --muted-foreground: 134 10% 45%; /* #6C7A6F */
+    --accent: 125 20% 47%; /* #5F8F63 */
+    --accent-foreground: 48 38% 91%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 44 20% 82%;
+    --input: 44 20% 82%;
+    --ring: 129 27% 33%;
+    --radius: 1rem; /* 16px default */
+    --chart-1: 129 27% 33%;
+    --chart-2: 125 20% 47%;
+    --chart-3: 44 33% 70%;
+    --chart-4: 35 40% 60%;
+    --chart-5: 25 50% 60%;
+    --sidebar-background: 48 38% 91%;
+    --sidebar-foreground: 134 24% 24%;
+    --sidebar-primary: 129 27% 33%;
+    --sidebar-primary-foreground: 48 38% 91%;
+    --sidebar-accent: 44 33% 86%;
+    --sidebar-accent-foreground: 134 24% 24%;
+    --sidebar-border: 44 20% 82%;
+    --sidebar-ring: 129 27% 33%;
+  }
+  .dark {
+    /* Dark Mode - Deep Forest */
+    --background: 134 30% 10%;
+    --foreground: 48 38% 91%;
+    --card: 134 30% 12%;
+    --card-foreground: 48 38% 91%;
+    --popover: 134 30% 10%;
+    --popover-foreground: 48 38% 91%;
+    --primary: 125 20% 47%;
+    --primary-foreground: 48 38% 91%;
+    --secondary: 134 30% 15%;
+    --secondary-foreground: 48 38% 91%;
+    --muted: 134 30% 15%;
+    --muted-foreground: 134 10% 60%;
+    --accent: 129 27% 33%;
+    --accent-foreground: 48 38% 91%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 134 30% 20%;
+    --input: 134 30% 20%;
+    --ring: 125 20% 47%;
+    --chart-1: 125 20% 47%;
+    --chart-2: 129 27% 33%;
+    --chart-3: 44 33% 50%;
+    --chart-4: 35 40% 50%;
+    --chart-5: 25 50% 50%;
+    --sidebar-background: 134 30% 10%;
+    --sidebar-foreground: 48 38% 91%;
+    --sidebar-primary: 125 20% 47%;
+    --sidebar-primary-foreground: 48 38% 91%;
+    --sidebar-accent: 134 30% 15%;
+    --sidebar-accent-foreground: 48 38% 91%;
+    --sidebar-border: 134 30% 20%;
+    --sidebar-ring: 125 20% 47%;
+  }
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+    text-rendering: optimizeLegibility;
+  }
+}
+@layer components {
+  /* Button System */
+  .btn {
+    @apply inline-flex items-center justify-center px-4 py-2 text-sm font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 rounded-full;
+  }
+  .btn-primary {
+    @apply btn bg-primary text-primary-foreground shadow-soft hover:bg-primary/90 hover:scale-105 active:scale-95;
+  }
+  .btn-secondary {
+    @apply btn bg-secondary text-secondary-foreground hover:bg-secondary/80 hover:scale-105 active:scale-95;
+  }
+  .btn-gradient {
+    @apply btn text-white shadow-soft hover:shadow-glow hover:scale-105 active:scale-95;
+    background: linear-gradient(135deg, #3E6B45 0%, #5F8F63 100%);
+  }
+  /* Gradient System */
+  .bg-gradient-primary {
+    background: linear-gradient(135deg, #3E6B45 0%, #5F8F63 100%);
+  }
+  .bg-gradient-eco {
+    background: linear-gradient(135deg, #F3EEDD 0%, #E9E1CC 100%);
+  }
+  /* Text System */
+  .text-gradient {
+    background: linear-gradient(90deg, #3E6B45 0%, #5F8F63 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+  /* Glass Morphism */
+  .glass {
+    @apply bg-white/40 backdrop-blur-md border border-white/30 shadow-glass;
+  }
+  .glass-panel {
+    @apply bg-white/60 backdrop-blur-lg border border-white/40 shadow-soft rounded-3xl;
+  }
+  .glass-dark {
+    @apply bg-black/20 backdrop-blur-md border border-white/10 shadow-glass;
+  }
+  /* Card Styles */
+  .soft-card {
+    @apply bg-card text-card-foreground rounded-3xl shadow-soft border border-border/50 transition-all duration-300 hover:shadow-lg hover:-translate-y-1;
+  }
+  /* Interactive Effects */
+  .floating {
+    animation: float 3s ease-in-out infinite;
+  }
+  .rotating {
+    animation: rotate 10s linear infinite;
+  }
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(-4px);
+    }
+    50% {
+      transform: translateY(4px);
+    }
+  }
+  @keyframes rotate {
+    0% {
+      transform: rotate(0deg);
+    }
+    100% {
+      transform: rotate(360deg);
+    }
+  }
+  .shimmer-bg {
+    @apply relative overflow-hidden;
+  }
+  .shimmer-bg::before {
+    @apply absolute inset-0 -translate-x-full animate-shimmer bg-gradient-to-r from-transparent via-white/20 to-transparent;
+    content: '';
+  }
+  /* Layout Utilities */
+  .center {
+    @apply flex items-center justify-center;
+  }
+  .center-col {
+    @apply flex flex-col items-center justify-center;
+  }
+  /* Responsive Typography */
+  .text-display {
+    @apply text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-display font-bold leading-tight tracking-tight text-eco-text;
+  }
+  .text-body {
+    @apply text-base sm:text-lg text-muted-foreground leading-relaxed;
+  }
+}
