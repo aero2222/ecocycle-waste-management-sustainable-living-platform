@@ -77,13 +77,13 @@ export class RecyclingCardEntity extends IndexedEntity<RecyclingCard> {
     likes: 0,
     timeMinutes: 0
   };
-  // Seed data for demo purposes - Updated with high-quality, insightful content
+  // Seed data for demo purposes - Updated with high-quality, realistic images
   static seedData: RecyclingCard[] = [
     {
       id: "rc-1",
       title: "Self-Watering Planter System",
       description: "Transform large plastic bottles into an efficient self-watering system for your indoor garden. This project reduces plastic waste while keeping your plants hydrated for up to two weeks.",
-      imageUrl: "https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?q=80&w=1000&auto=format&fit=crop",
+      imageUrl: "https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?q=80&w=1000&auto=format&fit=crop",
       difficulty: "Easy",
       category: "Gardening",
       materials: ["2L Plastic Bottle", "Cotton String", "Potting Soil", "Gravel"],

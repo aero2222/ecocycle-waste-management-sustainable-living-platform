@@ -4,11 +4,13 @@
  */
 import type { ApiResponse } from "@shared/types";
 import type { Context } from "hono";
-import { DurableObject } from "cloudflare:workers";
 import type { DurableObjectNamespace, DurableObjectState, DurableObjectStub } from "@cloudflare/workers-types";
 // Use global types from @cloudflare/workers-types
 export interface Env {
-  GlobalDurableObject: DurableObjectNamespace<GlobalDurableObject>;
+  // We use 'any' here to bypass the strict DurableObjectBranded constraint which is hard to satisfy
+  // with mixed local/global types, while still keeping the Namespace type for usage.
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  GlobalDurableObject: DurableObjectNamespace<any>;
 }
 // Define types locally if not available globally to prevent build errors
 interface DurableObjectListOptions {
@@ -21,15 +23,23 @@ interface DurableObjectListOptions {
 }
 type Doc<T> = { v: number; data: T };
 /**
- * Global Durable object for storage-purpose ONLY, to be used as a KV-like storage by multiple entities
+ * Base class to satisfy the DurableObject interface requirements without importing from 'cloudflare:workers'
+ * which might not be available in the build environment.
  */
-export class GlobalDurableObject extends DurableObject {
+export class DurableObject {
   state: DurableObjectState;
   env: Env;
   constructor(state: DurableObjectState, env: Env) {
-    super(state, env);
     this.state = state;
     this.env = env;
+  }
+}
+/**
+ * Global Durable object for storage-purpose ONLY, to be used as a KV-like storage by multiple entities
+ */
+export class GlobalDurableObject extends DurableObject {
+  constructor(state: DurableObjectState, env: Env) {
+    super(state, env);
   }
   async fetch(request: Request): Promise<Response> {
     const url = new URL(request.url);
