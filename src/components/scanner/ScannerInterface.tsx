@@ -1,6 +1,6 @@
-import React, { useRef, useState, useCallback } from 'react';
+import React, { useRef, useState, useCallback, Suspense } from 'react';
 import Webcam from 'react-webcam';
-import { Camera, Upload, RefreshCw, X } from 'lucide-react';
+import { Camera, Upload, RefreshCw, X, AlertTriangle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useDropzone } from 'react-dropzone';
 import { toast } from 'sonner';
@@ -11,6 +11,7 @@ export function ScannerInterface({ onCapture }: ScannerInterfaceProps) {
   const webcamRef = useRef<Webcam>(null);
   const [isCameraActive, setIsCameraActive] = useState(false);
   const [facingMode, setFacingMode] = useState<'user' | 'environment'>('environment');
+  const [cameraError, setCameraError] = useState<string | null>(null);
   const capture = useCallback(() => {
     const imageSrc = webcamRef.current?.getScreenshot();
     if (imageSrc) {
@@ -38,18 +39,27 @@ export function ScannerInterface({ onCapture }: ScannerInterfaceProps) {
   const toggleCamera = () => {
     setFacingMode(prev => prev === 'user' ? 'environment' : 'user');
   };
+  const handleUserMediaError = useCallback((error: string | DOMException) => {
+    console.error("Camera error:", error);
+    setCameraError("Camera access denied or unavailable. Please use file upload.");
+    setIsCameraActive(false);
+    toast.error("Could not access camera");
+  }, []);
   return (
     <div className="w-full max-w-md mx-auto space-y-6">
       <div className="relative aspect-[3/4] bg-black rounded-3xl overflow-hidden shadow-2xl border-4 border-white/20">
-        {isCameraActive ? (
+        {isCameraActive && !cameraError ? (
           <>
-            <Webcam
-              audio={false}
-              ref={webcamRef}
-              screenshotFormat="image/jpeg"
-              videoConstraints={{ facingMode }}
-              className="w-full h-full object-cover"
-            />
+            <Suspense fallback={<div className="flex items-center justify-center h-full text-white">Loading Camera...</div>}>
+              <Webcam
+                audio={false}
+                ref={webcamRef}
+                screenshotFormat="image/jpeg"
+                videoConstraints={{ facingMode }}
+                className="w-full h-full object-cover"
+                onUserMediaError={handleUserMediaError}
+              />
+            </Suspense>
             <div className="absolute bottom-6 left-0 right-0 flex justify-center items-center gap-6 z-10">
               <Button
                 variant="secondary"
@@ -78,8 +88,8 @@ export function ScannerInterface({ onCapture }: ScannerInterfaceProps) {
           </>
         ) : (
           <div className="w-full h-full flex flex-col items-center justify-center bg-muted/10 p-6 text-center">
-            <div 
-              {...getRootProps()} 
+            <div
+              {...getRootProps()}
               className={`w-full h-full border-2 border-dashed rounded-2xl flex flex-col items-center justify-center transition-colors cursor-pointer ${
                 isDragActive ? 'border-primary bg-primary/5' : 'border-muted-foreground/25 hover:border-primary/50 hover:bg-muted/20'
               }`}
@@ -92,15 +102,22 @@ export function ScannerInterface({ onCapture }: ScannerInterfaceProps) {
               <p className="text-white/70 text-sm max-w-xs mb-8">
                 Drag & drop an image here, or click to select from your device
               </p>
+              {cameraError && (
+                <div className="mb-4 p-3 bg-destructive/20 rounded-lg flex items-center gap-2 text-destructive-foreground text-sm max-w-xs mx-auto">
+                  <AlertTriangle className="w-4 h-4 shrink-0" />
+                  {cameraError}
+                </div>
+              )}
               <div className="relative w-full flex items-center justify-center mb-8">
                 <div className="absolute inset-0 flex items-center">
                   <span className="w-full border-t border-white/10" />
                 </div>
                 <span className="relative bg-black px-4 text-xs text-white/50 uppercase">Or</span>
               </div>
-              <Button 
+              <Button
                 onClick={(e) => {
                   e.stopPropagation();
+                  setCameraError(null);
                   setIsCameraActive(true);
                 }}
                 className="rounded-full px-8 py-6 text-lg btn-gradient"

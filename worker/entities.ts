@@ -44,9 +44,9 @@ export interface GlobalSettings {
 export class GlobalSettingsEntity extends Entity<GlobalSettings> {
   static readonly entityName = "global-settings";
   static readonly initialState: GlobalSettings = {
-    siteName: "EcoCycle",
-    heroTitle: "Reimagine Waste, Inspire Life",
-    heroSubtitle: "Join the movement to transform everyday waste into extraordinary creations. Track your impact, find inspiration, and build a sustainable future.",
+    siteName: "EcoLoop",
+    heroTitle: "Waste to Wonder",
+    heroSubtitle: "Join the EcoLoop movement to transform everyday waste into extraordinary creations. Track your impact, find inspiration, and build a sustainable future.",
     primaryColor: "#3E6B45",
     secondaryColor: "#E9E1CC"
   };
@@ -274,21 +274,6 @@ export interface ForumComment {
   authorName: string;
   createdAt: number;
 }
-// We'll store comments in a separate entity per post to avoid huge documents, 
-// OR we could store them inside the post if we expect few comments.
-// For scalability, let's use a separate entity but indexed by postId.
-// Actually, for this demo, let's store comments INSIDE the ForumPostEntity to keep it simple and consistent with ChatBoardEntity pattern,
-// BUT the prompt asked for `ForumCommentEntity`. Let's follow the prompt but maybe link them.
-// Wait, the prompt says "Add ForumCommentEntity with fields: postId, content, authorId".
-// Let's make it an IndexedEntity so we can list them by ID, but we really want to list by PostID.
-// Since our simple Index system lists ALL IDs, we'll need a way to filter or use a composite key.
-// For simplicity in this template: We will use a "ForumThread" entity that holds comments, similar to ChatBoard.
-// BUT to strictly follow "Add ForumCommentEntity", let's do that.
-// We will implement a simple "list all comments" and filter in memory for the demo, or use a prefix key strategy if we were advanced.
-// Given the constraints, let's stick to the ChatBoard pattern where the Post holds the comments for performance/simplicity in this specific architecture.
-// HOWEVER, I must follow the prompt.
-// Compromise: ForumCommentEntity exists, but we might not use it for the main retrieval if it's inefficient.
-// Actually, let's just use a simple index for comments and filter. It's a demo.
 export class ForumCommentEntity extends IndexedEntity<ForumComment> {
   static readonly entityName = "forum-comment";
   static readonly indexName = "forum-comments";

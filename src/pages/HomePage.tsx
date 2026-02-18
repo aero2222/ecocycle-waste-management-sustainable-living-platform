@@ -19,6 +19,8 @@ export function HomePage() {
         setCreations(res.items);
       } catch (error) {
         console.error('Failed to load creations:', error);
+        // Set empty array to prevent UI crash if API fails
+        setCreations([]);
       } finally {
         setIsLoading(false);
       }
@@ -38,7 +40,7 @@ export function HomePage() {
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-8 items-center">
             {/* Text Content */}
             <div className="text-center lg:text-left space-y-8">
-              <motion.div 
+              <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6 }}
@@ -48,13 +50,13 @@ export function HomePage() {
                   #1 Sustainable Living Platform
                 </Badge>
                 <h1 className="text-display text-balance">
-                  {settings?.heroTitle || 'Reimagine Waste, Inspire Life'}
+                  {settings?.heroTitle || 'Waste to Wonder'}
                 </h1>
                 <p className="mt-6 text-xl text-muted-foreground text-pretty max-w-2xl mx-auto lg:mx-0">
-                  {settings?.heroSubtitle || 'Join the movement to transform everyday waste into extraordinary creations. Track your impact, find inspiration, and build a sustainable future.'}
+                  {settings?.heroSubtitle || 'Join the EcoLoop movement to transform everyday waste into extraordinary creations. Track your impact, find inspiration, and build a sustainable future.'}
                 </p>
               </motion.div>
-              <motion.div 
+              <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.2 }}
@@ -62,8 +64,8 @@ export function HomePage() {
               >
                 <div className="relative w-full max-w-md">
                   <Search className="absolute left-3.5 top-3.5 h-5 w-5 text-muted-foreground" />
-                  <Input 
-                    placeholder="What do you want to recycle? (e.g., plastic bottles)" 
+                  <Input
+                    placeholder="What do you want to recycle? (e.g., plastic bottles)"
                     className="pl-11 h-12 rounded-full border-primary/20 shadow-sm focus-visible:ring-primary text-base"
                   />
                 </div>
@@ -71,7 +73,7 @@ export function HomePage() {
                   Explore Ideas
                 </Button>
               </motion.div>
-              <motion.div 
+              <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ duration: 0.6, delay: 0.4 }}
@@ -92,7 +94,7 @@ export function HomePage() {
               </motion.div>
             </div>
             {/* Hero Visual */}
-            <motion.div 
+            <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.8 }}
@@ -101,9 +103,9 @@ export function HomePage() {
               <div className="relative w-full aspect-square max-w-[500px] lg:max-w-none">
                 {/* Main Image Card */}
                 <div className="absolute inset-4 bg-white rounded-[2.5rem] shadow-2xl overflow-hidden transform rotate-3 transition-transform hover:rotate-0 duration-500 z-20">
-                  <img 
-                    src="https://images.unsplash.com/photo-1530587191325-3db32d826c18?q=80&w=1000&auto=format&fit=crop" 
-                    alt="Sustainable Living" 
+                  <img
+                    src="https://images.unsplash.com/photo-1530587191325-3db32d826c18?q=80&w=1000&auto=format&fit=crop"
+                    alt="Sustainable Living"
                     className="w-full h-full object-cover"
                   />
                   <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/60 to-transparent p-8 text-white">
@@ -162,16 +164,16 @@ export function HomePage() {
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {creations.map((item) => (
-                <motion.div 
+              {creations.length > 0 ? creations.map((item) => (
+                <motion.div
                   key={item.id}
                   whileHover={{ y: -8 }}
                   className="group relative bg-card rounded-3xl overflow-hidden shadow-soft border border-border/50 flex flex-col h-full"
                 >
                   <div className="relative aspect-[4/3] overflow-hidden">
-                    <img 
-                      src={item.imageUrl} 
-                      alt={item.title} 
+                    <img
+                      src={item.imageUrl}
+                      alt={item.title}
                       className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                     />
                     <div className="absolute top-4 right-4">
@@ -199,7 +201,11 @@ export function HomePage() {
                     </div>
                   </div>
                 </motion.div>
-              ))}
+              )) : (
+                <div className="col-span-full text-center py-12 text-muted-foreground">
+                  <p>No featured creations available at the moment.</p>
+                </div>
+              )}
             </div>
           )}
         </div>

@@ -21,7 +21,7 @@ export function Navbar() {
   const settings = useAppStore((s) => s.settings);
   const user = useAppStore((s) => s.user);
   const setUser = useAppStore((s) => s.setUser);
-  const siteName = settings?.siteName ?? 'EcoCycle';
+  const siteName = settings?.siteName ?? 'EcoLoop';
   const handleLogin = () => {
     // Mock login for demo
     setUser({ id: 'u1', name: 'Demo User', role: 'admin' });
@@ -44,11 +44,9 @@ export function Navbar() {
           <NavigationMenu>
             <NavigationMenuList>
               <NavigationMenuItem>
-                <Link to="/">
-                  <NavigationMenuLink className={cn(navigationMenuTriggerStyle(), "bg-transparent")}>
-                    Home
-                  </NavigationMenuLink>
-                </Link>
+                <NavigationMenuLink asChild className={cn(navigationMenuTriggerStyle(), "bg-transparent")}>
+                  <Link to="/">Home</Link>
+                </NavigationMenuLink>
               </NavigationMenuItem>
               <NavigationMenuItem>
                 <NavigationMenuTrigger className="bg-transparent">Inspiration</NavigationMenuTrigger>
@@ -104,25 +102,19 @@ export function Navbar() {
                 </NavigationMenuContent>
               </NavigationMenuItem>
               <NavigationMenuItem>
-                <Link to="/scanner">
-                  <NavigationMenuLink className={cn(navigationMenuTriggerStyle(), "bg-transparent")}>
-                    Smart Scanner
-                  </NavigationMenuLink>
-                </Link>
+                <NavigationMenuLink asChild className={cn(navigationMenuTriggerStyle(), "bg-transparent")}>
+                  <Link to="/scanner">Smart Scanner</Link>
+                </NavigationMenuLink>
               </NavigationMenuItem>
               <NavigationMenuItem>
-                <Link to="/forum">
-                  <NavigationMenuLink className={cn(navigationMenuTriggerStyle(), "bg-transparent")}>
-                    Community
-                  </NavigationMenuLink>
-                </Link>
+                <NavigationMenuLink asChild className={cn(navigationMenuTriggerStyle(), "bg-transparent")}>
+                  <Link to="/forum">Community</Link>
+                </NavigationMenuLink>
               </NavigationMenuItem>
               <NavigationMenuItem>
-                <Link to="/about">
-                  <NavigationMenuLink className={cn(navigationMenuTriggerStyle(), "bg-transparent")}>
-                    About
-                  </NavigationMenuLink>
-                </Link>
+                <NavigationMenuLink asChild className={cn(navigationMenuTriggerStyle(), "bg-transparent")}>
+                  <Link to="/about">About</Link>
+                </NavigationMenuLink>
               </NavigationMenuItem>
             </NavigationMenuList>
           </NavigationMenu>

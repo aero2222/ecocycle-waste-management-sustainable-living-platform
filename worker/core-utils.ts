@@ -9,6 +9,15 @@ import { DurableObject } from "cloudflare:workers";
 export interface Env {
   GlobalDurableObject: DurableObjectNamespace<GlobalDurableObject>;
 }
+// Define types locally if not available globally to prevent build errors
+interface DurableObjectListOptions {
+  start?: string;
+  startAfter?: string;
+  end?: string;
+  prefix?: string;
+  reverse?: boolean;
+  limit?: number;
+}
 type Doc<T> = { v: number; data: T };
 /**
  * Global Durable object for storage-purpose ONLY, to be used as a KV-like storage by multiple entities
