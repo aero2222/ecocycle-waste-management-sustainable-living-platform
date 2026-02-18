@@ -5,6 +5,7 @@
 import type { ApiResponse } from "@shared/types";
 import type { Context } from "hono";
 import { DurableObject } from "cloudflare:workers";
+import type { DurableObjectNamespace, DurableObjectState, DurableObjectStub, DurableObjectStorage } from "@cloudflare/workers-types";
 // Use global types from @cloudflare/workers-types
 export interface Env {
   GlobalDurableObject: DurableObjectNamespace<GlobalDurableObject>;
