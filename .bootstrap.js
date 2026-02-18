@@ -84,7 +84,8 @@ function runSetupCommands() {
     "bun add date-fns",
     "bun add recharts",
     "bun add @types/recharts",
-    "bun add @cloudflare/workers-types"
+    "bun add @cloudflare/workers-types",
+    "bun add @types/react-webcam"
 ];
     
     if (commands.length === 0) {
