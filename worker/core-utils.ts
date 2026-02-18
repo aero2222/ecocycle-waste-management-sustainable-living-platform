@@ -4,6 +4,7 @@
  */
 import type { ApiResponse } from "@shared/types";
 import type { Context } from "hono";
+import { DurableObject } from "cloudflare:workers";
 import type { DurableObjectNamespace, DurableObjectState, DurableObjectStub } from "@cloudflare/workers-types";
 // Use global types from @cloudflare/workers-types
 export interface Env {
@@ -22,10 +23,11 @@ type Doc<T> = { v: number; data: T };
 /**
  * Global Durable object for storage-purpose ONLY, to be used as a KV-like storage by multiple entities
  */
-export class GlobalDurableObject implements DurableObject {
+export class GlobalDurableObject extends DurableObject {
   state: DurableObjectState;
   env: Env;
   constructor(state: DurableObjectState, env: Env) {
+    super(state, env);
     this.state = state;
     this.env = env;
   }
