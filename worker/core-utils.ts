@@ -4,8 +4,7 @@
  */
 import type { ApiResponse } from "@shared/types";
 import type { Context } from "hono";
-import { DurableObject } from "cloudflare:workers";
-import type { DurableObjectNamespace, DurableObjectState, DurableObjectStub, DurableObjectStorage } from "@cloudflare/workers-types";
+import type { DurableObjectNamespace, DurableObjectState, DurableObjectStub } from "@cloudflare/workers-types";
 // Use global types from @cloudflare/workers-types
 export interface Env {
   GlobalDurableObject: DurableObjectNamespace<GlobalDurableObject>;
@@ -23,21 +22,30 @@ type Doc<T> = { v: number; data: T };
 /**
  * Global Durable object for storage-purpose ONLY, to be used as a KV-like storage by multiple entities
  */
-export class GlobalDurableObject extends DurableObject {
+export class GlobalDurableObject implements DurableObject {
   state: DurableObjectState;
   env: Env;
   constructor(state: DurableObjectState, env: Env) {
-    super(state, env);
     this.state = state;
     this.env = env;
   }
   async fetch(request: Request): Promise<Response> {
     const url = new URL(request.url);
     const prop = url.pathname.slice(1);
-    const args = await request.json() as any[];
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const result = await (this as any)[prop](...args);
-    return Response.json(result);
+    // Safety check for internal calls
+    if (prop === 'health') return Response.json({ status: 'ok' });
+    try {
+      const args = await request.json() as any[];
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      if (typeof (this as any)[prop] !== 'function') {
+        return new Response(`Method ${prop} not found`, { status: 404 });
+      }
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      const result = await (this as any)[prop](...args);
+      return Response.json(result);
+    } catch (err) {
+      return new Response((err as Error).message, { status: 500 });
+    }
   }
   /** Delete a key; returns true if it existed. */
   async del(key: string): Promise<boolean> {
